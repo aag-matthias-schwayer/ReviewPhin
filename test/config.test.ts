@@ -3,6 +3,21 @@ import { describe, expect, it } from "vitest";
 import { loadConfig } from "../src/config.js";
 
 describe("loadConfig", () => {
+  it("defaults and validates the Git subprocess timeout", () => {
+    expect(loadConfig({}).gitTimeoutMs).toBe(120_000);
+    expect(loadConfig({ REVIEWPHIN_GIT_TIMEOUT_MS: "1000" }).gitTimeoutMs).toBe(
+      1_000,
+    );
+    expect(loadConfig({ REVIEWPHIN_GIT_TIMEOUT_MS: "900000" }).gitTimeoutMs).toBe(
+      900_000,
+    );
+    for (const value of ["", "0", "-1", "999", "1.5", "invalid"]) {
+      expect(() => loadConfig({ REVIEWPHIN_GIT_TIMEOUT_MS: value })).toThrow(
+        "REVIEWPHIN_GIT_TIMEOUT_MS",
+      );
+    }
+  });
+
   it("parses the comment debounce setting including zero and rejects invalid durations", () => {
     expect(loadConfig({}).jobDebounceMs).toBe(15000);
     expect(loadConfig({ REVIEWPHIN_JOB_DEBOUNCE: "0" }).jobDebounceMs).toBe(0);

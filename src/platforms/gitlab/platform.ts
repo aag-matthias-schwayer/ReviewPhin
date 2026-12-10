@@ -425,6 +425,7 @@ export default class GitLabPlatform implements IPlatform {
     interactionJobId: string;
     workspaceAttemptId?: string | undefined;
     workspaceRoot: string;
+    gitTimeoutMs: number;
     memoryEnabled: boolean;
     interactionRunId?: string | undefined;
     runArtifacts?: InteractionRunArtifacts | undefined;

@@ -82,6 +82,7 @@ describe("WorkspaceMaterializer", () => {
       vi.stubGlobal("fetch", fetchMock);
       const materializer = new WorkspaceMaterializer({
         workspaceRoot,
+        gitTimeoutMs: 120_000,
         logger: createLogger("silent"),
       });
       const result = materializer.materialize({
@@ -141,6 +142,7 @@ describe("WorkspaceMaterializer", () => {
 
     const materializer = new WorkspaceMaterializer({
       workspaceRoot,
+      gitTimeoutMs: 120_000,
       logger: createLogger("silent"),
       gitRunner,
     });
@@ -239,6 +241,7 @@ describe("WorkspaceMaterializer", () => {
     });
     const materializer = new WorkspaceMaterializer({
       workspaceRoot,
+      gitTimeoutMs: 120_000,
       logger: createLogger("silent"),
       gitRunner,
     });
@@ -291,6 +294,7 @@ describe("WorkspaceMaterializer", () => {
 
     const materializer = new WorkspaceMaterializer({
       workspaceRoot,
+      gitTimeoutMs: 120_000,
       logger: createLogger("silent"),
       gitRunner: vi.fn(async ({ cwd }) => {
         await mkdir(join(cwd, ".git"), { recursive: true });
@@ -366,6 +370,7 @@ describe("WorkspaceMaterializer", () => {
 
     const materializer = new WorkspaceMaterializer({
       workspaceRoot,
+      gitTimeoutMs: 120_000,
       logger: createLogger("silent"),
       gitRunner: vi.fn(async () => {
         throw new Error("git failed");
@@ -513,6 +518,7 @@ describe("WorkspaceMaterializer", () => {
 
     const materializer = new WorkspaceMaterializer({
       workspaceRoot,
+      gitTimeoutMs: 120_000,
       logger: createLogger("silent"),
       gitRunner,
     });
@@ -570,12 +576,14 @@ describe("WorkspaceMaterializer", () => {
     });
     const oldAttempt = new WorkspaceMaterializer({
       workspaceRoot,
+      gitTimeoutMs: 120_000,
       workspaceAttemptId: "claim-old",
       logger: createLogger("silent"),
       gitRunner,
     });
     const replacementAttempt = new WorkspaceMaterializer({
       workspaceRoot,
+      gitTimeoutMs: 120_000,
       workspaceAttemptId: "claim-new",
       logger: createLogger("silent"),
       gitRunner,

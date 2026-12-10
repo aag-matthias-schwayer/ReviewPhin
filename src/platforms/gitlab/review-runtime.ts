@@ -72,6 +72,7 @@ interface GitLabReviewRuntimeOptions {
   interactionJobId: string;
   workspaceAttemptId?: string | undefined;
   workspaceRoot: string;
+  gitTimeoutMs: number;
   memoryEnabled: boolean;
   interactionRunId?: string | undefined;
   runArtifacts?: InteractionRunArtifacts | undefined;
@@ -93,6 +94,7 @@ export class GitLabReviewRuntime implements PlatformReviewRuntime {
     this.tenant = options.resolvedTenant.tenant;
     this.workspaceMaterializer = new WorkspaceMaterializer({
       workspaceRoot: options.workspaceRoot,
+      gitTimeoutMs: options.gitTimeoutMs,
       workspaceAttemptId: options.workspaceAttemptId,
       logger: options.logger,
     });

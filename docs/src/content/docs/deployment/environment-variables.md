@@ -32,6 +32,7 @@ ReviewPhin reads runtime configuration from environment variables. For local run
 | `WORKSPACE_ROOT`          | `./tmp/review-workspaces`     | Scratch directory for hydrated repositories.                                                     |
 | `MAX_JOB_RETRIES`         | `3`                           | Retry attempts for failed review jobs.                                                           |
 | `RETRY_BACKOFF_MS`        | `5000`                        | Delay between retry attempts, in milliseconds. Preserved across restarts by the persisted queue. |
+| `REVIEWPHIN_GIT_TIMEOUT_MS` | `120000`                    | Timeout for each Git workspace subprocess on GitLab and GitHub, in milliseconds. Minimum `1000`. |
 
 ## Job queue
 

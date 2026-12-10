@@ -32,6 +32,11 @@ const envSchema = z.object({
   ),
   RUN_LOG_DIR: z.string().min(1).optional(),
   WORKSPACE_ROOT: z.string().min(1).default("./tmp/review-workspaces"),
+  REVIEWPHIN_GIT_TIMEOUT_MS: z.coerce
+    .number()
+    .int()
+    .min(1_000)
+    .default(120_000),
   REVIEWPHIN_JOB_DEBOUNCE: z.coerce
     .number()
     .int()
@@ -84,6 +89,7 @@ export interface AppConfig {
   platformModules: string[];
   runLogDir: string;
   workspaceRoot: string;
+  gitTimeoutMs: number;
   maxJobRetries: number;
   retryBackoffMs: number;
   jobDebounceMs?: number;
@@ -111,6 +117,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     PLATFORM_MODULES: env.PLATFORM_MODULES,
     RUN_LOG_DIR: env.RUN_LOG_DIR,
     WORKSPACE_ROOT: env.WORKSPACE_ROOT,
+    REVIEWPHIN_GIT_TIMEOUT_MS: env.REVIEWPHIN_GIT_TIMEOUT_MS,
     REVIEWPHIN_JOB_DEBOUNCE: env.REVIEWPHIN_JOB_DEBOUNCE,
     MAX_JOB_RETRIES: env.MAX_JOB_RETRIES,
     RETRY_BACKOFF_MS: env.RETRY_BACKOFF_MS,
@@ -141,6 +148,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     platformModules: parseModuleList(parsedEnv.PLATFORM_MODULES),
     runLogDir: resolve(parsedEnv.RUN_LOG_DIR ?? "./data/run-logs"),
     workspaceRoot: resolve(parsedEnv.WORKSPACE_ROOT),
+    gitTimeoutMs: parsedEnv.REVIEWPHIN_GIT_TIMEOUT_MS,
     maxJobRetries: parsedEnv.MAX_JOB_RETRIES,
     retryBackoffMs: parsedEnv.RETRY_BACKOFF_MS,
     jobDebounceMs: parsedEnv.REVIEWPHIN_JOB_DEBOUNCE,

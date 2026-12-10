@@ -68,6 +68,7 @@ async function main(): Promise<void> {
     logger,
     runLogDir: config.runLogDir,
     workspaceRoot: config.workspaceRoot,
+    gitTimeoutMs: config.gitTimeoutMs,
     memoryEnabled: config.memoryEnabled,
     maxJobRetries: config.maxJobRetries,
     retryBackoffMs: config.retryBackoffMs,

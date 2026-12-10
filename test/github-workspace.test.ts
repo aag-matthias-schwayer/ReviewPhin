@@ -47,6 +47,7 @@ describe("GitHubWorkspaceMaterializer", () => {
     const downloadRepositoryArchive = vi.fn();
     const materializer = new GitHubWorkspaceMaterializer({
       workspaceRoot,
+      gitTimeoutMs: 120_000,
       gitRunner,
     });
 
@@ -111,6 +112,7 @@ describe("GitHubWorkspaceMaterializer", () => {
     });
     const materializer = new GitHubWorkspaceMaterializer({
       workspaceRoot,
+      gitTimeoutMs: 120_000,
       gitRunner,
     });
 
@@ -156,7 +158,10 @@ describe("GitHubWorkspaceMaterializer", () => {
     );
     const downloadRepositoryArchive = vi.fn(async () => readFile(archivePath));
 
-    const materializer = new GitHubWorkspaceMaterializer({ workspaceRoot });
+    const materializer = new GitHubWorkspaceMaterializer({
+      workspaceRoot,
+      gitTimeoutMs: 120_000,
+    });
     const workspace = await materializer.materialize({
       client: {
         downloadRepositoryArchive,
@@ -209,7 +214,10 @@ describe("GitHubWorkspaceMaterializer", () => {
       },
       ["repo"],
     );
-    const materializer = new GitHubWorkspaceMaterializer({ workspaceRoot });
+    const materializer = new GitHubWorkspaceMaterializer({
+      workspaceRoot,
+      gitTimeoutMs: 120_000,
+    });
     const input = {
       client: {
         downloadRepositoryArchive: vi.fn(async () => readFile(archivePath)),
@@ -236,7 +244,10 @@ describe("GitHubWorkspaceMaterializer", () => {
 
   it("removes partial workspace data when archive extraction fails", async () => {
     const workspaceRoot = await createTempRoot();
-    const materializer = new GitHubWorkspaceMaterializer({ workspaceRoot });
+    const materializer = new GitHubWorkspaceMaterializer({
+      workspaceRoot,
+      gitTimeoutMs: 120_000,
+    });
 
     await expect(
       materializer.materialize({

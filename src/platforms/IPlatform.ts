@@ -266,6 +266,7 @@ export interface IPlatform {
     interactionJobId: string;
     workspaceAttemptId?: string | undefined;
     workspaceRoot: string;
+    gitTimeoutMs: number;
     memoryEnabled: boolean;
     interactionRunId?: string | undefined;
     runArtifacts?: InteractionRunArtifacts | undefined;

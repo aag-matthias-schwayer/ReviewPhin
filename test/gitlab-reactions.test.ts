@@ -956,6 +956,7 @@ function createWorker(input: {
     } as never,
     logger: createLogger("silent"),
     runLogDir: join("tmp", "run-logs"),
+    gitTimeoutMs: 120_000,
     maxJobRetries: 3,
     retryBackoffMs: 5000,
   });

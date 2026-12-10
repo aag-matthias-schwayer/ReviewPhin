@@ -26,6 +26,7 @@ export interface GitHubMaterializedWorkspace extends PlatformMaterializedWorkspa
 
 interface GitHubWorkspaceMaterializerOptions {
   workspaceRoot: string;
+  gitTimeoutMs: number;
   logger?: Logger | undefined;
   gitRunner?: GitRunner | undefined;
 }
@@ -36,7 +37,9 @@ export class GitHubWorkspaceMaterializer {
   public constructor(
     private readonly options: GitHubWorkspaceMaterializerOptions,
   ) {
-    this.gitRunner = options.gitRunner ?? runGitCommand;
+    this.gitRunner =
+      options.gitRunner ??
+      ((input) => runGitCommand(input, options.gitTimeoutMs));
   }
 
   public async materialize(input: {
@@ -260,12 +263,15 @@ function getErrorMessage(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
 
-async function runGitCommand(input: GitRunnerInput): Promise<GitRunnerResult> {
+async function runGitCommand(
+  input: GitRunnerInput,
+  timeoutMs: number,
+): Promise<GitRunnerResult> {
   const result = await execFileAsync("git", input.args, {
     cwd: input.cwd,
     env: input.env,
     windowsHide: true,
-    timeout: 120_000,
+    timeout: timeoutMs,
     maxBuffer: 10 * 1024 * 1024,
   });
   return {

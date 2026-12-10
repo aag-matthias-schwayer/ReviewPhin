@@ -34,6 +34,7 @@ const execFileAsync = promisify(execFile);
 
 interface WorkspaceMaterializerOptions {
   workspaceRoot: string;
+  gitTimeoutMs: number;
   workspaceAttemptId?: string | undefined;
   logger: Logger;
   gitRunner?: GitRunner;
@@ -49,7 +50,9 @@ export class WorkspaceMaterializer {
     this.workspaceRoot = options.workspaceRoot;
     this.workspaceAttemptId = options.workspaceAttemptId;
     this.logger = options.logger;
-    this.gitRunner = options.gitRunner ?? runGitCommand;
+    this.gitRunner =
+      options.gitRunner ??
+      ((input) => runGitCommand(input, options.gitTimeoutMs));
   }
 
   public async materialize(input: {
@@ -384,12 +387,15 @@ function getErrorMessage(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
 
-async function runGitCommand(input: GitRunnerInput): Promise<GitRunnerResult> {
+async function runGitCommand(
+  input: GitRunnerInput,
+  timeoutMs: number,
+): Promise<GitRunnerResult> {
   const result = await execFileAsync("git", input.args, {
     cwd: input.cwd,
     env: input.env,
     windowsHide: true,
-    timeout: 120_000,
+    timeout: timeoutMs,
     maxBuffer: 10 * 1024 * 1024,
   });
 
