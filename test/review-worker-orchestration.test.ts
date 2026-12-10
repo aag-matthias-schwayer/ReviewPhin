@@ -178,6 +178,7 @@ function createReviewRuntimeFactory(overrides: Partial<PlatformReviewRuntime>) {
     tenant: TenantRecord;
     interactionJobId: string;
     workspaceRoot: string;
+    gitTimeoutMs: number;
     memoryEnabled: boolean;
     interactionRunId?: string | undefined;
     runArtifacts?: InteractionRunArtifacts | undefined;
@@ -328,6 +329,7 @@ describe("ReviewWorker orchestration", () => {
       logger: createLogger("silent"),
       runLogDir: join("tmp", "run-logs"),
       maxJobRetries: 2,
+      gitTimeoutMs: 120_000,
       retryBackoffMs: 1000,
     });
 
@@ -543,6 +545,7 @@ describe("ReviewWorker orchestration", () => {
       logger: createLogger("silent"),
       runLogDir: join("tmp", "run-logs"),
       maxJobRetries: 3,
+      gitTimeoutMs: 120_000,
       retryBackoffMs: 5000,
     });
 
@@ -776,6 +779,7 @@ describe("ReviewWorker orchestration", () => {
       logger: createLogger("silent"),
       runLogDir: join("tmp", "run-logs"),
       maxJobRetries: 3,
+      gitTimeoutMs: 120_000,
       retryBackoffMs: 5000,
     });
 
@@ -987,6 +991,7 @@ describe("ReviewWorker orchestration", () => {
       logger: createLogger("silent"),
       runLogDir: join("tmp", "run-logs"),
       maxJobRetries: 3,
+      gitTimeoutMs: 120_000,
       retryBackoffMs: 5000,
     });
 
@@ -1210,6 +1215,7 @@ describe("ReviewWorker orchestration", () => {
       logger: createLogger("silent"),
       runLogDir: join("tmp", "run-logs"),
       maxJobRetries: 3,
+      gitTimeoutMs: 120_000,
       retryBackoffMs: 5000,
     });
 
@@ -1545,6 +1551,7 @@ describe("ReviewWorker orchestration", () => {
       logger: createLogger("silent"),
       runLogDir: join("tmp", "run-logs"),
       maxJobRetries: 3,
+      gitTimeoutMs: 120_000,
       retryBackoffMs: 5000,
     });
 
@@ -1897,6 +1904,7 @@ describe("ReviewWorker orchestration", () => {
       logger: createLogger("silent"),
       runLogDir: join("tmp", "run-logs"),
       maxJobRetries: 3,
+      gitTimeoutMs: 120_000,
       retryBackoffMs: 5000,
     });
 
@@ -2109,6 +2117,7 @@ describe("ReviewWorker orchestration", () => {
       logger: createLogger("silent"),
       runLogDir: join("tmp", "run-logs"),
       maxJobRetries: 3,
+      gitTimeoutMs: 120_000,
       retryBackoffMs: 1000,
       platformResolver: () => platform,
     });

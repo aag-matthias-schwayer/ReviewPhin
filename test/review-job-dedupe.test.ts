@@ -116,6 +116,7 @@ describe("review job dedupe", () => {
       reconciler: {} as never,
       logger: createLogger("silent"),
       runLogDir: tmpPath("run-logs"),
+      gitTimeoutMs: 120_000,
       maxJobRetries: 3,
       retryBackoffMs: 1000,
     });

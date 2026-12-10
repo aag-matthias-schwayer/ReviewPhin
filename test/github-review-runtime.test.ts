@@ -95,6 +95,7 @@ describe("GitHubPlatformReviewRuntime", () => {
       },
       interactionJobId: "job-github",
       workspaceRoot: "tmp",
+      gitTimeoutMs: 120_000,
       memoryEnabled: false,
     });
 
@@ -853,6 +854,7 @@ function createRuntime(input: {
       connection: createConnection(),
     },
     workspaceRoot: input.workspaceRoot,
+    gitTimeoutMs: 120_000,
     client: input.client as unknown as GitHubClient,
     projectMemoryBackend:
       input.projectMemoryBackend ?? createDisabledProjectMemoryBackend(),

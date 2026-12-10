@@ -78,6 +78,7 @@ interface GitHubReviewRuntimeOptions {
   logger: Logger;
   resolvedTenant: ResolvedTenant;
   workspaceRoot: string;
+  gitTimeoutMs: number;
   client: GitHubClient;
   projectMemoryBackend: ProjectMemoryBackend;
 }
@@ -91,6 +92,7 @@ export class GitHubPlatformReviewRuntime implements PlatformReviewRuntime {
     this.tenant = options.resolvedTenant.tenant;
     this.workspaceMaterializer = new GitHubWorkspaceMaterializer({
       workspaceRoot: options.workspaceRoot,
+      gitTimeoutMs: options.gitTimeoutMs,
       logger: options.logger,
     });
     const config = readyGitHubConnectionConfigSchema.parse(

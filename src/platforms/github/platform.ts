@@ -942,6 +942,7 @@ export default class GitHubPlatform implements IPlatform {
     interactionJobId: string;
     workspaceAttemptId?: string | undefined;
     workspaceRoot: string;
+    gitTimeoutMs: number;
     memoryEnabled: boolean;
     interactionRunId?: string | undefined;
     runArtifacts?: InteractionRunArtifacts | undefined;
@@ -967,6 +968,7 @@ export default class GitHubPlatform implements IPlatform {
       logger: input.logger,
       resolvedTenant,
       workspaceRoot: input.workspaceRoot,
+      gitTimeoutMs: input.gitTimeoutMs,
       client,
       projectMemoryBackend: createGitHubProjectMemoryBackend({
         stores: input.storage.stores,

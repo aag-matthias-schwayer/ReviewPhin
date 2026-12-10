@@ -73,6 +73,7 @@ interface ReviewRuntimeFactoryInput {
   interactionJobId: string;
   workspaceAttemptId: string;
   workspaceRoot: string;
+  gitTimeoutMs: number;
   memoryEnabled: boolean;
   interactionRunId?: string | undefined;
   runArtifacts?: InteractionRunArtifacts | undefined;
@@ -89,6 +90,7 @@ interface ReviewWorkerOptions {
   logger: Logger;
   runLogDir: string;
   workspaceRoot?: string | undefined;
+  gitTimeoutMs: number;
   memoryEnabled?: boolean | undefined;
   maxJobRetries: number;
   retryBackoffMs: number;
@@ -108,6 +110,7 @@ export class ReviewWorker {
   private readonly logger: Logger;
   private readonly runLogDir: string;
   private readonly workspaceRoot: string;
+  private readonly gitTimeoutMs: number;
   private readonly memoryEnabled: boolean;
   private readonly maxJobRetries: number;
   private readonly retryBackoffMs: number;
@@ -128,6 +131,7 @@ export class ReviewWorker {
     this.runLogDir = options.runLogDir;
     this.workspaceRoot =
       options.workspaceRoot ?? join("tmp", "review-worker-workspaces");
+    this.gitTimeoutMs = options.gitTimeoutMs;
     this.memoryEnabled = options.memoryEnabled ?? false;
     this.maxJobRetries = options.maxJobRetries;
     this.retryBackoffMs = options.retryBackoffMs;
@@ -145,6 +149,7 @@ export class ReviewWorker {
           interactionJobId: input.interactionJobId,
           workspaceAttemptId: input.workspaceAttemptId,
           workspaceRoot: input.workspaceRoot,
+          gitTimeoutMs: input.gitTimeoutMs,
           memoryEnabled: input.memoryEnabled,
           interactionRunId: input.interactionRunId,
           runArtifacts: input.runArtifacts,
@@ -361,6 +366,7 @@ export class ReviewWorker {
         interactionJobId: job.id,
         workspaceAttemptId: context.claimToken,
         workspaceRoot: this.workspaceRoot,
+        gitTimeoutMs: this.gitTimeoutMs,
         memoryEnabled: this.memoryEnabled,
       });
       cleanupWorkspace = (workspace) => runtime.cleanupWorkspace(workspace);
@@ -479,6 +485,7 @@ export class ReviewWorker {
         interactionRunId: interactionRun.id,
         runArtifacts,
         workspaceRoot: this.workspaceRoot,
+        gitTimeoutMs: this.gitTimeoutMs,
         memoryEnabled: this.memoryEnabled,
       });
       if (job.commentId !== null) {

@@ -276,6 +276,7 @@ async function setup(
     reconciler: { reconcile } as never,
     logger: createLogger("silent"),
     runLogDir: join(root, "logs"),
+    gitTimeoutMs: 120_000,
     maxJobRetries: 3,
     retryBackoffMs: 0,
     platformResolver: () => platform,

@@ -110,6 +110,7 @@ describe("ReviewWorker provider trigger lifecycle", () => {
         logger: createLogger("silent"),
         runLogDir: "tmp/test-trigger-lifecycle",
         maxJobRetries: 3,
+        gitTimeoutMs: 120_000,
         retryBackoffMs: 1000,
         platformResolver: () => platform,
       });
@@ -208,6 +209,7 @@ describe("ReviewWorker provider trigger lifecycle", () => {
       logger: createLogger("silent"),
       runLogDir: "tmp/test-trigger-lifecycle",
       maxJobRetries: 0,
+      gitTimeoutMs: 120_000,
       retryBackoffMs: 1000,
       platformResolver: () => platform,
       reviewRuntimeFactory: () =>
@@ -315,6 +317,7 @@ describe("ReviewWorker provider trigger lifecycle", () => {
       logger: createLogger("silent"),
       runLogDir: "tmp/test-trigger-lifecycle",
       maxJobRetries: 3,
+      gitTimeoutMs: 120_000,
       retryBackoffMs: 1000,
       platformResolver: () => platform,
       reviewRuntimeFactory: () =>
@@ -377,6 +380,7 @@ describe("ReviewWorker provider trigger lifecycle", () => {
       logger: createLogger("silent"),
       runLogDir: "tmp/test-trigger-lifecycle",
       maxJobRetries: 3,
+      gitTimeoutMs: 120_000,
       retryBackoffMs: 1000,
       platformResolver: () => platform,
     });
@@ -427,6 +431,7 @@ describe("ReviewWorker provider trigger lifecycle", () => {
       logger: createLogger("silent"),
       runLogDir: "tmp/test-trigger-lifecycle",
       maxJobRetries: 3,
+      gitTimeoutMs: 120_000,
       retryBackoffMs: 1000,
       platformResolver: () => platform,
     });

@@ -38,6 +38,7 @@ it("recovers a reply accepted by GitLab before local acknowledgement", async () 
     },
     interactionJobId: "batch",
     workspaceRoot: "tmp",
+    gitTimeoutMs: 120_000,
     memoryEnabled: false,
   });
   const target = batchRequest(1, "Why?").trigger.responseTarget;

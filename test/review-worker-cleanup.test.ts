@@ -338,6 +338,7 @@ describe("ReviewWorker cleanup", () => {
       logger: createLogger("silent"),
       runLogDir: join("tmp", "run-logs"),
       maxJobRetries: 3,
+      gitTimeoutMs: 120_000,
       retryBackoffMs: 5000,
     });
 
@@ -601,6 +602,7 @@ describe("ReviewWorker cleanup", () => {
       logger: createLogger("silent"),
       runLogDir: join("tmp", "run-logs"),
       maxJobRetries: 3,
+      gitTimeoutMs: 120_000,
       retryBackoffMs: 5000,
     });
 
